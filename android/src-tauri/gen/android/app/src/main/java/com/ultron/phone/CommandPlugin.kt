@@ -102,6 +102,7 @@ class CommandPlugin(private val activity: Activity) : Plugin(activity) {
     /** What Ultron says, or null when this phone can't: the sentence then goes to the AI. */
     private fun act(a: CommandArgs): String? = when (a.action) {
         "open" -> open(a.text)
+        "url" -> { go(Intent(Intent.ACTION_VIEW, Uri.parse(a.text))); "Opening it." }
         "settings" -> PAGES[a.text]?.let { go(Intent(it)); "Opening settings." }
         "alarm" -> if (a.hour !in 0..23 || a.minute !in 0..59) null else {
             go(Intent(AlarmClock.ACTION_SET_ALARM).putExtra(AlarmClock.EXTRA_HOUR, a.hour).putExtra(AlarmClock.EXTRA_MINUTES, a.minute)

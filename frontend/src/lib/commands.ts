@@ -3,6 +3,7 @@
  * Each pattern must cover the whole sentence; anything longer goes to the AI or to Pilot.
  * Adapted from Vikas Kashyap's Ultron phone app (mobile/src/phone/commands.ts). CommandPlugin.kt does them.
  */
+import { myCommand } from './myCommands';
 import { invoke } from '@tauri-apps/api/core';
 import { brief } from './brief';
 
@@ -114,6 +115,8 @@ export function parseCommand(said: string, linked = false, now = new Date()): Co
   const words = said.trim().replace(FILLER, '');
   if (linked && !ON_PHONE.test(words)) return null;
   const text = words.replace(ON_PHONE, '').trim();
+  const mine = myCommand(text);
+  if (mine) return mine;
   for (const [pattern, act] of RULES) {
     const m = text.match(new RegExp(`^(?:${pattern})$`, 'iu'));
     const command = m && act(m, now);

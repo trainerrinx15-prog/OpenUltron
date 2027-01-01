@@ -36,7 +36,7 @@ const MOMENTS: [RegExp, string][] = [
   [/^(?:wake up|get up)$/i, 'good morning'],
 ];
 // These put another app in front of Ultron, and Android lets nothing in the background open a second one.
-const LEAVES = /^(?:open|settings|playthis|call)$/;
+const LEAVES = /^(?:open|url|settings|playthis|call)$/;
 
 /**
  * The instant commands in one sentence, or null when part of it is none. Speech has no commas, so any

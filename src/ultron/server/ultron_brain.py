@@ -2014,6 +2014,10 @@ _INSTANT: list[tuple[re.Pattern[str], Any]] = [
 
 def _instant(conv: str, said: str) -> str | None:
     text = _FILLER.sub("", said.strip())
+    from ultron.server import my_commands
+
+    if (mine := my_commands.run(conv, text, said, _run_tool)) is not None:
+        return mine
     for pat, act in _INSTANT:
         m = pat.fullmatch(text)
         if not m:
