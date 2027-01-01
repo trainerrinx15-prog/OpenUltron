@@ -192,7 +192,7 @@ class VoicePlugin(private val activity: Activity) : Plugin(activity) {
         val voice = chosen[key] ?: find(t, locale, male)?.also { if (!it.isNetworkConnectionRequired) chosen[key] = it }
         using = voice?.takeIf { t.setVoice(it) == TextToSpeech.SUCCESS }
         val sex = if (using != null) male else runCatching { t.voice?.name }.getOrNull()?.let { VoiceRules.isMale(it) }
-        t.setPitch(if (sex == male) 1f else if (male) 0.75f else 1.2f)
+        t.setPitch((if (sex == male) 1f else if (male) 0.75f else 1.2f) * 0.8f)
     }
 
     private fun find(t: TextToSpeech, locale: Locale, male: Boolean): Voice? {

@@ -2973,6 +2973,7 @@ const CSS = `
 .jv-splash .jv-url{text-transform:none;letter-spacing:.1em}
 @keyframes jv-splash{0%,75%{opacity:1}100%{opacity:0;visibility:hidden}}
 @media (prefers-reduced-motion:reduce){.jv-splash{display:none}}
+.jv-splash{display:none}
 .jv-top{position:relative;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
 .jv-brand{font:600 20px/1 "Cascadia Mono",Consolas,ui-monospace,monospace;letter-spacing:.42em;color:var(--acc);text-shadow:0 0 14px color-mix(in srgb,var(--acc) 60%,transparent)}
 .jv-sub{margin-top:6px;font:12px/1 "Cascadia Mono",Consolas,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
