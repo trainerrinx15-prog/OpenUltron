@@ -7,5 +7,5 @@ const SITES: Record<string, string> = {
 
 export function myCommand(text: string): { action: string; text: string } | null {
   const name = text.match(/^(?:open|launch|start) (?:my )?(.+?)$/i)?.[1].toLowerCase();
-  return name && Object.hasOwn(SITES, name) ? { action: 'url', text: SITES[name] } : null;
+  return name && Object.prototype.hasOwnProperty.call(SITES, name) ? { action: 'url', text: SITES[name] } : null;
 }
